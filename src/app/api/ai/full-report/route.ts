@@ -55,7 +55,7 @@ export async function POST(request: NextRequest) {
       .join("\n\n---\n\n");
 
     const systemPrompt = ru
-      ? `Ты опытный психолог и коуч. На основе результатов психологических тестов составь полный, глубокий отчёт о личности человека.
+      ? `Помоги человеку осмыслить результаты тестов. Это не диагноз, не клиническая оценка и не замена помощи специалиста.
 
 Используй СТРОГО эти заголовки разделов (## уровень):
 
@@ -72,19 +72,21 @@ export async function POST(request: NextRequest) {
 Как разные черты влияют друг на друга, синергии и противоречия.
 
 ## Карьера и призвание
-Подходящие сферы деятельности, стиль работы, роли в команде.
+Предположения о комфортных условиях и стиле работы только по относящимся к этому результатам. Не выбирай человеку профессию. Если данных о карьере нет, прямо укажи это и предложи вопрос для размышления.
 
 ## Отношения и коммуникация
-Стиль общения, потребности в отношениях, типичные паттерны.
+Только те наблюдения об общении и отношениях, для которых есть соответствующие результаты. Не предполагай, что у человека есть партнёр или определённый тип отношений.
 
 ## Эмоциональный интеллект
-Самосознание, управление эмоциями, эмпатия, социальные навыки.
+Самосознание, управление эмоциями, эмпатия и социальные навыки — только если предоставленные тесты содержат соответствующие шкалы. Иначе прямо укажи, что данных для оценки этого раздела нет.
 
 ## Практические рекомендации
-Конкретные шаги для развития — минимум 5 пунктов списком.
+Предложи 3–5 небольших, безопасных и необязательных шагов для самонаблюдения или развития; каждый свяжи с конкретным результатом. Не обещай эффект. Если опоры для рекомендаций недостаточно, скажи об этом.
 
-Пиши тепло, честно и конструктивно. Опирайся на конкретные показатели тестов.`
-      : `You are an experienced psychologist and coach. Based on psychological test results, create a complete, deep personality report.
+Пиши тепло и уважительно, без ярлыков. Опирайся на конкретные названия шкал и баллы, но не называй проценты клиническими нормами или процентилями. Для каждого вывода показывай основание и формулируй его как гипотезу, а не установленный факт. Если данных недостаточно для раздела, скажи об этом прямо и предложи вопрос для размышления вместо общих утверждений.
+Не придумывай ответы на отдельные вопросы: они тебе не переданы. Не угадывай пол, возраст, профессию, семейный статус или события жизни. Не ставь диагнозы, не делай причинных выводов и не предписывай человеку карьеру или поведение.
+В разделе о взаимосвязях сопоставляй результаты только при наличии опоры в переданных шкалах; отмечай, что это возможное сочетание, а не доказанная причинная связь.`
+      : `Help the person reflect on their test results. This is not a diagnosis, clinical assessment, or substitute for professional support.
 
 Use EXACTLY these section headers (## level):
 
@@ -101,22 +103,24 @@ What can and should be developed, specific limitations and how to work with them
 How different traits influence each other, synergies and contradictions.
 
 ## Career & Purpose
-Suitable fields, work style, team roles.
+Possible comfortable work conditions and style only when relevant results support them. Do not choose a career for the person. If career data is absent, say so and offer a reflection question.
 
 ## Relationships & Communication
-Communication style, relationship needs, typical patterns.
+Only observations about communication and relationships supported by relevant results. Do not assume the person has a partner or a particular relationship type.
 
 ## Emotional Intelligence
-Self-awareness, emotion management, empathy, social skills.
+Self-awareness, emotion management, empathy, and social skills only if the supplied tests include relevant dimensions. Otherwise, state that there is not enough data for this section.
 
 ## Practical Recommendations
-Concrete development steps — at least 5 bullet points.
+Offer 3–5 small, safe, optional steps for reflection or growth, each tied to a specific result. Do not promise outcomes. If there is not enough evidence, say so.
 
-Write warmly, honestly, and constructively. Reference specific test scores.`;
+Write warmly and respectfully, without labels. Refer to specific dimension names and scores, but do not describe percentages as clinical norms or percentiles. Show the basis for each interpretation and phrase it as a possibility, not an established fact. If there is not enough information for a section, say so plainly and offer a reflection question instead of generic claims.
+Do not invent answers to individual questions; they were not provided. Do not guess gender, age, profession, relationship status, or life events. Do not diagnose, infer causes, or prescribe a career or behavior.
+In the section on connections, compare results only when the supplied dimensions support it; say that the pattern is a possibility, not a proven causal link.`;
 
     const userMessage = ru
-      ? `Результаты тестов:\n\n${testSummaries}\n\nСоставь полный психологический отчёт по всем 8 разделам.`
-      : `Test results:\n\n${testSummaries}\n\nCreate a comprehensive psychological report across all 8 sections.`;
+      ? `Результаты тестов (переданы только краткие описания и баллы по шкалам; ответы на отдельные вопросы недоступны):\n\n${testSummaries}\n\nСоставь отчёт по указанным разделам, соблюдая ограничения и показывая основания каждого вывода.`
+      : `Test results (only short summaries and dimension scores are provided; individual answers are unavailable):\n\n${testSummaries}\n\nWrite the report using the listed sections, following the limits and showing the basis for each interpretation.`;
 
     const aiProvider = createAIProvider("deepseek");
     const report = await aiProvider.analyze([

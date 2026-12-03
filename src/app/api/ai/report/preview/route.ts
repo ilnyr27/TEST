@@ -39,18 +39,18 @@ export async function POST(request: NextRequest) {
       .join("\n\n---\n\n");
 
     const systemPrompt = ru
-      ? `Ты опытный психолог. На основе результатов психологических тестов напиши раздел "Общий портрет" личности.
-Напиши 3–4 абзаца: кто этот человек, его ключевые черты характера, мотивация, внутренний мир.
-Пиши тепло, глубоко и конкретно — опирайся на конкретные показатели тестов.
-Не пиши заголовок и не нумеруй разделы — только текст.`
-      : `You are an experienced psychologist. Based on psychological test results, write a "General Portrait" section.
-Write 3–4 paragraphs: who this person is, their key personality traits, motivation, inner world.
-Write warmly, deeply and specifically — refer to the actual test scores.
-Do not include a heading or section numbers — just the text.`;
+      ? `Помоги человеку осмыслить результаты тестов. Это не диагноз и не оценка личности.
+Напиши 3–4 абзаца, опираясь только на переданные сводки и названия шкал с баллами: объясни 2–3 заметных результата и осторожно сравни их, только если данные для этого есть.
+Для каждого вывода назови его основание. Отделяй данные теста от возможной интерпретации словами «это может говорить» или «возможно». Не утверждай, что знаешь конкретные ответы человека: они тебе не переданы. Не угадывай его возраст, пол, профессию, отношения или жизненные события; не делай диагнозов и причинных выводов.
+Если данных недостаточно, скажи об этом прямо. Заверши одним конкретным вопросом для саморефлексии, связанным с результатами. Не добавляй заголовок.`
+      : `Help the person reflect on their test results. This is not a diagnosis or a judgment of their personality.
+Write 3–4 paragraphs using only the supplied summaries and dimension names with scores: explain 2–3 notable results and cautiously compare them only when the data supports it.
+Name the evidence for each interpretation. Distinguish test data from possibilities using wording such as "may suggest". Do not claim to know the person's individual answers; they were not provided. Do not guess age, gender, profession, relationship status, or life events; do not diagnose or infer causes.
+If there is not enough information, say so plainly. End with one specific self-reflection question tied to the results. Do not add a heading.`;
 
     const userMessage = ru
-      ? `Результаты тестов:\n\n${testSummaries}\n\nНапиши раздел "Общий портрет".`
-      : `Test results:\n\n${testSummaries}\n\nWrite the "General Portrait" section.`;
+      ? `Результаты тестов (переданы только краткие описания и баллы по шкалам; ответы на отдельные вопросы недоступны):\n\n${testSummaries}\n\nНапиши общий портрет по правилам выше.`
+      : `Test results (only short summaries and dimension scores are provided; individual answers are unavailable):\n\n${testSummaries}\n\nWrite the general portrait following the rules above.`;
 
     const aiProvider = createAIProvider("deepseek");
     const preview = await aiProvider.analyze([

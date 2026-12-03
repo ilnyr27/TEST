@@ -75,7 +75,7 @@ const llItems: LLQuestion[] = [
   // --- WA vs RG (1 of 2) ---
   { number: 9, textRu: "Что трогает вас сильнее?", textEn: "What touches you more?",
     optionA: { textRu: "Услышать «Ты делаешь мою жизнь лучше»", textEn: "Hearing \"You make my life better\"", dimension: "WA" },
-    optionB: { textRu: "Цветы или маленький сувенир «просто так»", textEn: "Flowers or a small souvenir \"just because\"", dimension: "RG" },
+    optionB: { textRu: "Небольшой знак внимания, выбранный с учётом ваших интересов", textEn: "A small thoughtful gift chosen with your interests in mind", dimension: "RG" },
   },
   // --- QT vs PT (1 of 2) ---
   { number: 10, textRu: "Что вы предпочитаете?", textEn: "Which do you prefer?",
@@ -104,7 +104,7 @@ const llItems: LLQuestion[] = [
   },
   // --- RG vs PT (2 of 2) ---
   { number: 15, textRu: "Что вам приятнее?", textEn: "What makes you feel more loved?",
-    optionA: { textRu: "Получить украшение или аксессуар в подарок", textEn: "Receiving jewelry or an accessory as a gift", dimension: "RG" },
+    optionA: { textRu: "Получить в подарок вещь, связанную с вашим увлечением", textEn: "Receiving a gift connected to something you enjoy", dimension: "RG" },
     optionB: { textRu: "Когда вас нежно обнимают перед сном", textEn: "Being gently held before falling asleep", dimension: "PT" },
   },
   // --- QT vs WA (2 of 2) ---
